@@ -3,8 +3,9 @@
  * All document changes go through ActivityModel; this file is UI only.
  * Adapted for Stage 2 unified behavioral diagram app via window.mountActivityEditor(rootEl, options).
  */
-window.mountActivityEditor = function mountActivityEditor(rootEl, options = {}) {
-  'use strict';
+'use strict';
+window.mountActivityEditor = function mountActivityEditor(rootEl, options) {
+  options = options || {};
   const isActive = typeof options.isActive === 'function' ? options.isActive : () => true;
   const AL = window.ActivityLayout, M = window.ActivityModel, SAMPLES = window.ActivitySamples, ST = window.ActivityStorage;
   const UML = window.ActivityUML;
