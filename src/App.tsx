@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import { ActivityWorkspace } from './ui/ActivityWorkspace';
+import { IodWorkspace } from './ui/IodWorkspace';
 import { SequenceWorkspace } from './ui/SequenceWorkspace';
 import { StateMachineWorkspace } from './ui/StateMachineWorkspace';
 
-export type DiagramKind = 'state-machine' | 'sequence' | 'activity';
+export type DiagramKind = 'state-machine' | 'sequence' | 'activity' | 'iod';
 
 const TABS: Array<{ id: DiagramKind; label: string; subtitle: string }> = [
   { id: 'state-machine', label: 'State Machine Diagram', subtitle: '狀態機圖' },
   { id: 'sequence', label: 'Sequence Diagram', subtitle: '循序圖' },
   { id: 'activity', label: 'Activity Diagram', subtitle: '活動圖' },
+  { id: 'iod', label: 'Interaction Overview (IOD)', subtitle: '互動概觀圖' },
 ];
 
 /** Unified Stage 2 behavioral-diagram application built on the State Machine base. */
@@ -49,6 +51,9 @@ export function App() {
       </div>
       <div className="workspace-slot" hidden={activeTab !== 'activity'}>
         <ActivityWorkspace isActive={activeTab === 'activity'} />
+      </div>
+      <div className="workspace-slot" hidden={activeTab !== 'iod'}>
+        <IodWorkspace isActive={activeTab === 'iod'} />
       </div>
     </div>
   );

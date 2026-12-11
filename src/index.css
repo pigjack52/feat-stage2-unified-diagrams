@@ -499,3 +499,28 @@ button:disabled {
 .seq-help-list li {
   margin-bottom: 0.25rem;
 }
+
+/* Interaction Overview Diagram (IOD) hand-drawing canvas */
+
+.iod-canvas-area {
+  overflow: auto;
+  background: #f8fafc;
+}
+
+.iod-svg-canvas {
+  display: block;
+  background: #ffffff;
+  user-select: none;
+}
+
+.iod-svg-canvas.is-placing {
+  cursor: crosshair;
+}
+
+.iod-node-group {
+  cursor: move;
+}
+
+.iod-edge-group {
+  cursor: pointer;
+}

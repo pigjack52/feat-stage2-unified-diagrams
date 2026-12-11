@@ -2,6 +2,14 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { ACTIVITY_SCRIPT_ORDER } from '../../src/activity/loadActivityEngine';
 import { App } from '../../src/App';
+import {
+  addIodEdge,
+  createBlankIodDocument,
+  createIodNode,
+  moveIodNode,
+  resizeIodNode,
+} from '../../src/iod/iodModel';
+import { exportIodSvg } from '../../src/iod/iodSvg';
 import { computeInitialLayout } from '../../src/sequence/layout/layoutEngine.js';
 import { renderModelToSvgString } from '../../src/sequence/renderer/sequenceSvgRenderer.js';
 import { BUILTIN_DEMOS } from '../../src/sequence/shared/demos.js';
@@ -13,8 +21,36 @@ describe('Stage 2 Unified Behavioral Diagram Application', () => {
     expect(html).toContain('State Machine Diagram');
     expect(html).toContain('Sequence Diagram');
     expect(html).toContain('Activity Diagram');
+    expect(html).toContain('Interaction Overview (IOD)');
     expect(html).toContain('sequence-workspace');
     expect(html).toContain('activity-workspace');
+    expect(html).toContain('iod-workspace');
+  });
+
+  it('starts IOD with a blank canvas and supports hand-drawing nodes, control flows, and SVG export', () => {
+    let doc = createBlankIodDocument('CheckoutOverview');
+    expect(doc.nodes).toHaveLength(0);
+    expect(doc.edges).toHaveLength(0);
+
+    const n1 = createIodNode(doc, 'initial', 120, 100);
+    doc = n1.doc;
+    const n2 = createIodNode(doc, 'ref', 120, 220);
+    doc = n2.doc;
+    const n3 = createIodNode(doc, 'activity-final', 120, 340);
+    doc = n3.doc;
+
+    doc = moveIodNode(doc, n2.node.id, 180, 200);
+    doc = resizeIodNode(doc, n2.node.id, 200, 80);
+    doc = addIodEdge(doc, n1.node.id, n2.node.id).doc;
+    doc = addIodEdge(doc, n2.node.id, n3.node.id, 'ok').doc;
+
+    expect(doc.nodes).toHaveLength(3);
+    expect(doc.edges).toHaveLength(2);
+
+    const svg = exportIodSvg(doc);
+    expect(svg).toContain('sd CheckoutOverview');
+    expect(svg).toContain('InteractionUse');
+    expect(svg).toContain('[ok]');
   });
 
   it('integrates the Sequence Diagram auto-layout and UML 2.5.1 SVG renderer inside the unified app', () => {
